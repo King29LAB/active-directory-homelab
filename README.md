@@ -110,14 +110,10 @@ Fresh-Installed  →  Before-AD  →  AD-Installed  →  Now
 
 ## Screenshots
 
-> Add images to a `screenshots/` folder and they will display here.
-
 | | |
 | --- | --- |
-| ![Server Manager – Local Server](screenshots/01-local-server.png) | ![nslookup and ping](screenshots/02-dns-tests.png) |
-| ![Hyper-V checkpoints](screenshots/03-checkpoints.png) | ![AD DS role in Server Manager](screenshots/04-ad-ds-roles.png) |
-
----
+| ![Server Manager – Local Server](local-server.png) | ![nslookup and ping](dns-tests.png) |
+| ![Hyper-V checkpoints](checkpoints.png) | ![AD DS role in Server Manager](ad-ds-roles.png) |
 
 ## Roadmap
 
