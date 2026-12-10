@@ -1,8 +1,143 @@
+King29LAB
+active-directory-homelab
+Repository navigation
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+Files
+Go to file
+t
+T
+Install-ADForest.ps1
+README.md
+README2.md
+ad-ds-roles.png
+checkpoints.png
+dns-tests.png
+local-server.png
+active-directory-homelab
+/
+README2.md
+in
+main
+
+Edit
+
+Preview
+Indent mode
+
+Spaces
+Indent size
+
+2
+Line wrap mode
+
+Soft wrap
+Editing README2.md file contents
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
 # Active Directory Home Lab: Windows Server 2025 on Hyper-V
 
 Building a small corporate-style Windows domain at home: an isolated network, a virtualized domain controller, and (next) domain-joined clients, users and Group Policy.
 
-**Status:** Phase 1 complete, with the domain controller online and verified.
+**Status:** Phase 3 complete. A Windows 11 client (CLIENT01) is joined to the domain, and domain users can sign in to it.
 
 ---
 
@@ -66,7 +201,7 @@ ThinkStation P3 Tiny (Hyper-V host) ── 10.10.10.10
 ### 4. Active Directory Domain Services
 - Installed the AD DS role and promoted DC01 to a domain controller in a **new forest**, `lab.kings29.local`.
 - Integrated DNS server and Global Catalog.
-- Exported the deployment as a PowerShell script: [`Install-ADForest.ps1`](scripts/Install-ADForest.ps1).
+- Exported the deployment as a PowerShell script: [`Install-ADForest.ps1`](Install-ADForest.ps1).
 
 ### 5. DNS configuration
 - Pointed DC01's preferred DNS at itself (`127.0.0.1`).
@@ -90,53 +225,6 @@ Fresh-Installed  →  Before-AD  →  AD-Installed  →  Now
 | Problem | Cause | Fix |
 | --- | --- | --- |
 | VM booted to PXE / "boot loader failed" | Missed the "Press any key to boot from CD" prompt | Reset the VM and pressed a key immediately |
-| Server Core installed by mistake (almost) | Default edition selection has no GUI | Selected **Standard Evaluation (Desktop Experience)** |
-| Subnet mask set to `255.0.0.0` | Windows auto-fills a classful mask for 10.x addresses | Manually set `255.255.255.0` and re-verified |
-| DHCP range error on the Slate | Reservations still on the old `192.168.8.x` subnet | Deleted old reservations, applied the new LAN IP, then re-added them |
-| Reservations kept old IPs | The IP field auto-filled with each device's current address | Edited each reservation to the planned IP |
-| Ctrl+Alt+Del went to the host | Host OS captures the key combo | Used the VM toolbar's Ctrl+Alt+Delete button (or Ctrl+Alt+End) |
-| Checkpoint names were mixed up | Renamed an existing checkpoint instead of creating a new one | Renamed in order; a new checkpoint always appears just above "Now" |
-
----
-
-## Key concepts learned
-- **Why a DC points DNS to itself:** Active Directory depends on DNS SRV records hosted on the DC.
-- **DNS forwarders:** let internal DNS resolve internet names through an upstream server.
-- **DSRM (Directory Services Restore Mode):** an offline recovery mode for a DC, protected by a separate local password set during promotion.
-- **OU vs. group:** OUs organize objects and receive Group Policy; groups grant permissions.
-- **Checkpoints:** point-in-time VM snapshots for safe experimentation (not a backup replacement).
-
----
-
-## Screenshots
-
-| | |
-| --- | --- |
-| ![Server Manager – Local Server](local-server.png) | ![nslookup and ping](dns-tests.png) |
-| ![Hyper-V checkpoints](checkpoints.png) | ![AD DS role in Server Manager](ad-ds-roles.png) |
-
-## Roadmap
-
-- [x] Isolated lab network and IP plan
-- [x] Hyper-V host and external virtual switch
-- [x] Windows Server 2025 domain controller (AD DS + DNS)
-- [ ] OUs, users and security groups
-- [ ] Windows 11 client VM joined to the domain
-- [ ] Group Policy (password policy, drive mapping, USB restrictions)
-- [ ] File server with NTFS/share permissions
-- [ ] DC time source (NTP) configuration
-- [ ] Bulk user creation with PowerShell
-
----
-
-## Repo structure
-
-```
-active-directory-homelab/
-├── README.md
-├── scripts/
-│   └── Install-ADForest.ps1
-└── screenshots/
-```
-
-*Built by Kingsley Onakofa, Computer Support Specialist student at Athens Technical College.*
+Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
+No file chosen
+Attach files by dragging & dropping, selecting or pasting them.
